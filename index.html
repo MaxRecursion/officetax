@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OfficeTax: is your salary hike worth the commute?</title>
+    <meta name="description" content="Compare a remote, hybrid or office job offer with your current job. See what a hike is worth after commute costs and time." />
+    <meta name="theme-color" content="#e8eef0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006575'/%3E%3Cpath d='M7 11h18' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M7 21h9' stroke='%23f0ad4a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script>
+      try {
+        var t = localStorage.getItem('officetax:theme')
+        document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

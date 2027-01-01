@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/anek-latin/standard.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Colour carries one meaning: teal is real money, amber is time you have priced yourself. */
+:root {
+  color-scheme: light;
+  --bg: #e8eef0; --solid: #f6f9fa; --ink: #0f1c22; --muted: #475860; --line: rgb(15 28 34 / 0.13);
+  --glass: rgb(255 255 255 / 0.56); --edge: rgb(255 255 255 / 0.9); --shade: rgb(20 50 62 / 0.28);
+  --field: rgb(255 255 255 / 0.72); --field-line: rgb(15 28 34 / 0.16);
+  --cash: #006575; --time: #d98200; --time-ink: #824900; --glow-a: rgb(0 128 148 / 0.17); --glow-b: rgb(240 160 50 / 0.18);
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1317; --solid: #152026; --ink: #e9f0f2; --muted: #a0b2b9; --line: rgb(255 255 255 / 0.13);
+  --glass: rgb(38 54 62 / 0.5); --edge: rgb(255 255 255 / 0.13); --shade: rgb(0 0 0 / 0.6);
+  --field: rgb(255 255 255 / 0.065); --field-line: rgb(255 255 255 / 0.14);
+  --cash: #63cad7; --time: #eda840; --time-ink: #f3ba66; --glow-a: rgb(30 140 160 / 0.2); --glow-b: rgb(210 130 40 / 0.11);
+}
+@theme inline {
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+  --color-bg: var(--bg); --color-solid: var(--solid); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-cash: var(--cash); --color-time: var(--time); --color-time-ink: var(--time-ink);
+}
+
+@layer base {
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); font-size: 1rem; line-height: 1.45;
+    font-variant-numeric: lining-nums tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60rem 42rem at 4% 30%, var(--glow-a), transparent 70%),
+      radial-gradient(48rem 36rem at 30% 105%, var(--glow-b), transparent 70%);
+  }
+  button, select, input, summary { font: inherit; color: inherit; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--cash); outline-offset: 2px; }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(28px) saturate(1.7); backdrop-filter: blur(28px) saturate(1.7);
+    box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px color-mix(in srgb, var(--edge) 45%, transparent), 0 24px 60px -34px var(--shade);
+  }
+  .field {
+    background: var(--field); box-shadow: inset 0 0 0 1px var(--field-line);
+    border-radius: 0.65rem; height: 2.75rem; transition: box-shadow 0.15s;
+  }
+  .field:hover { box-shadow: inset 0 0 0 1px var(--muted); }
+  .field:focus-within { box-shadow: inset 0 0 0 2px var(--cash); }
+  .field :focus-visible, .field:focus-visible { outline: none; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; white-space: nowrap;
+    min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; font-weight: 560; transition: background 0.15s, opacity 0.15s;
+  }
+  .btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .btn-primary, .btn-primary:hover { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { opacity: 0.86; }
+  .narrow { font-stretch: 84%; }
+}
+
+/* Slider: the thumb is a small glass lens over the track. */
+.range { appearance: none; -webkit-appearance: none; background: none; height: 2.75rem; width: 100%; cursor: pointer; display: block; margin: 0; }
+.range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 9px;
+  background: linear-gradient(to right, var(--cash) var(--fill), var(--line) var(--fill));
+}
+.range::-moz-range-track { height: 6px; border-radius: 9px; background: var(--line); }
+.range::-moz-range-progress { height: 6px; border-radius: 9px; background: var(--cash); }
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 34px; height: 24px; margin-top: -9px; border-radius: 99px;
+  background: rgb(255 255 255 / 0.94); box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.12), inset 0 -3px 6px rgb(0 80 95 / 0.13), 0 3px 9px rgb(0 20 30 / 0.3);
+  transition: transform 0.15s;
+}
+.range::-moz-range-thumb {
+  width: 34px; height: 24px; border: 0; border-radius: 99px; background: #fff; box-shadow: 0 3px 9px rgb(0 20 30 / 0.3);
+}
+.range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.range:focus-visible { outline: none; }
+.range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--cash); outline-offset: 3px; }
+.range:focus-visible::-moz-range-thumb { outline: 2px solid var(--cash); outline-offset: 3px; }
+
+.move { transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog::backdrop { background: rgb(8 18 22 / 0.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog[open] { animation: rise 0.22s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
